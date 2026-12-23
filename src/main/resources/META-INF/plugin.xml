@@ -1,0 +1,28 @@
+<idea-plugin>
+  <id>dev.davidmayr.intellij-submodule-grouping-fix</id>
+  <name>Submodule Grouping Fix (Split Mode)</name>
+  <version>1.0.0</version>
+  <vendor>David Mayr</vendor>
+  <idea-version since-build="263.9005" until-build="263.*"/>
+  <description>
+    Workaround for missing IJPL-101294 (IDEA-203694) submodule gitlink parent-repo
+    grouping in IntelliJ Remote Development / Split Mode frontend
+    (GitRepositoryChangesGroupingPolicy).
+  </description>
+
+  <dependencies>
+    <plugin id="com.intellij.jetbrains.client"/>
+    <module name="intellij.platform.vcs.impl.shared"/>
+    <module name="intellij.platform.vcs.dvcs.impl.shared"/>
+    <module name="intellij.vcs.git.shared"/>
+  </dependencies>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <changesGroupingPolicy
+        key="repository"
+        id="repository-submodule-fix"
+        weight="30"
+        order="last"
+        implementationClass="dev.davidmayr.vcs.SubmoduleAwareGitRepositoryChangesGroupingPolicy$Factory"/>
+  </extensions>
+</idea-plugin>
